@@ -1,5 +1,6 @@
 import { useCms } from '../context/CmsContext';
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Phone, Mail, Menu, X, MapPin, Send, Heart, LayoutGrid } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -36,7 +37,7 @@ const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col bg-brand-bg text-brand-ink">
       {/* Sticky Header */}
-      <header className="sticky top-0 z-40 bg-white/92 backdrop-blur-lg border-b border-brand-lilac/70">
+      <header style={{ backgroundColor: "#ffffff" }} className="sticky top-0 z-40 bg-white border-b border-brand-lilac/70">
         <div className="max-w-container mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
           {/* Логотип */}
           <Link
@@ -148,83 +149,94 @@ const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
         </div>
 
         {/* Анимированное мобильное меню */}
-        <AnimatePresence>
-          {mobileMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden fixed inset-x-0 top-16 bottom-0 z-50 bg-white/98 backdrop-blur-xl px-4 pt-4 pb-24 overflow-y-auto flex flex-col justify-between"
-            >
-              <nav className="flex flex-col gap-1.5">
-                {NAV_ITEMS.map((item) => {
-                  const active =
-                    item.to === '/'
-                      ? location.pathname === '/'
-                      : location.pathname.startsWith(item.to);
-                  return (
-                    <Link
-                      key={item.to}
-                      to={item.to}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className={`px-4 py-3.5 rounded-2xl text-base font-extrabold transition-colors ${
-                        active
-                          ? 'bg-brand-violet text-white shadow-sm'
-                          : 'text-brand-ink hover:bg-brand-lavender'
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="pt-4 border-t border-brand-lavender space-y-3">
-                <div className="p-4 rounded-2xl bg-brand-bg border border-brand-lilac/80 text-xs space-y-1">
-                  <div className="font-extrabold text-brand-ink">{BRAND_INFO.fullAddress}</div>
-                  <div className="text-brand-violet font-semibold">{BRAND_INFO.landmark}</div>
-                  <div className="text-brand-muted">{BRAND_INFO.workingHours}</div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <a
-                    href={BRAND_INFO.phoneHref}
-                    className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-brand-lavender text-brand-deep font-extrabold text-sm"
+        {/* Мобильное меню в портале поверх контента */}
+        {mobileMenuOpen && typeof document !== "undefined" && createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Меню"
+            style={{
+              position: "fixed",
+              top: "61px",
+              right: 0,
+              bottom: 0,
+              left: 0,
+              zIndex: 9999,
+              opacity: 1,
+              backgroundColor: "#ffffff",
+              backdropFilter: "none",
+              WebkitBackdropFilter: "none",
+            }}
+            className="md:hidden bg-white px-4 pt-4 pb-24 overflow-y-auto flex flex-col justify-between"
+          >
+            <nav className="flex flex-col gap-1.5">
+              {NAV_ITEMS.map((item) => {
+                const active =
+                  item.to === "/"
+                    ? location.pathname === "/"
+                    : location.pathname.startsWith(item.to);
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`px-4 py-3.5 rounded-2xl text-base font-extrabold transition-colors ${
+                      active
+                        ? "bg-brand-violet text-white shadow-sm"
+                        : "text-brand-ink hover:bg-brand-lavender"
+                    }`}
                   >
-                    <Phone className="w-4 h-4" />
-                    <span>Позвонить</span>
-                  </a>
-                  <a
-                    href={BRAND_INFO.telegramHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-brand-pink text-brand-plum font-extrabold text-sm"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>Telegram</span>
-                  </a>
-                </div>
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
 
-                <Link
-                  to="/contacts#email-form"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-brand-violet text-white font-bold text-sm"
-                >
-                  <Mail className="w-4 h-4" />
-                  <span>Написать на почту</span>
-                </Link>
+            <div className="pt-4 border-t border-brand-lavender space-y-3">
+              <div className="p-4 rounded-2xl bg-brand-bg border border-brand-lilac/80 text-xs space-y-1">
+                <div className="font-extrabold text-brand-ink">{BRAND_INFO.fullAddress}</div>
+                <div className="text-brand-violet font-semibold">{BRAND_INFO.landmark}</div>
+                <div className="text-brand-muted">{BRAND_INFO.workingHours}</div>
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+
+              <div className="grid grid-cols-2 gap-2.5">
+                <a
+                  href={BRAND_INFO.phoneHref}
+                  className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-brand-lavender text-brand-deep font-extrabold text-sm"
+                >
+                  <Phone className="w-4 h-4" />
+                  <span>Позвонить</span>
+                </a>
+                <a
+                  href={BRAND_INFO.telegramHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-brand-pink text-brand-plum font-extrabold text-sm"
+                >
+                  <Send className="w-4 h-4" />
+                  <span>Telegram</span>
+                </a>
+              </div>
+
+              <Link
+                to="/contacts#email-form"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-brand-violet text-white font-bold text-sm"
+              >
+                <Mail className="w-4 h-4" />
+                <span>Написать на почту</span>
+              </Link>
+            </div>
+          </div>,
+          document.body
+        )}
       </header>
 
       {/* Основной контент */}
       <main className="flex-1">{children}</main>
 
       {/* Мобильная нижняя панель быстрого доступа под большой палец */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-brand-lilac/90 px-2 pt-1.5 pb-safe shadow-[0_-8px_24px_rgba(33,22,56,0.08)]">
+      <div className="md:hidden fixed bottom-0 pb-[env(safe-area-inset-bottom)] inset-x-0 z-30 bg-white/95 backdrop-blur-lg border-t border-brand-lilac/90 px-2 pt-1.5 pb-safe shadow-[0_-8px_24px_rgba(33,22,56,0.08)]">
         <div className="grid grid-cols-4 gap-1 py-1">
           <Link
             to="/catalog"
