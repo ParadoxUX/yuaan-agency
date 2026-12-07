@@ -1,77 +1,162 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
-  CmsPayload,
-  getDefaultCmsData,
-  readCmsCache,
-  fetchCmsFromStrapi,
-  getStrapiBaseUrl,
-} from '../services/cmsApi';
+  ClassicProperty,
+  ClassicArticle,
+  ClassicNews,
+  ClassicService,
+  ClassicReview,
+  AgencyContacts,
+  INITIAL_PROPERTIES,
+  INITIAL_ARTICLES,
+  INITIAL_NEWS,
+  INITIAL_SERVICES,
+  INITIAL_REVIEWS,
+  INITIAL_CONTACTS,
+} from '../data/agencyData';
 
-interface CmsContextValue extends CmsPayload {
-  isLoading: boolean;
-  isCmsConnected: boolean;
-  refreshCms: () => Promise<void>;
+const STORAGE_KEY = 'yuaan_classic_cms_v1';
+
+interface CmsContextValue {
+  properties: ClassicProperty[];
+  articles: ClassicArticle[];
+  news: ClassicNews[];
+  services: ClassicService[];
+  reviews: ClassicReview[];
+  contacts: AgencyContacts;
+  saveProperties: (items: ClassicProperty[]) => void;
+  saveArticles: (items: ClassicArticle[]) => void;
+  saveNews: (items: ClassicNews[]) => void;
+  saveServices: (items: ClassicService[]) => void;
+  saveReviews: (items: ClassicReview[]) => void;
+  saveContacts: (next: AgencyContacts) => void;
+  incrementPropertyView: (id: string) => void;
+  incrementPropertyCall: (id: string) => void;
+  resetAllDemo: () => void;
 }
 
-const CmsContext = createContext<CmsContextValue | undefined>(undefined);
+const CmsContext = createContext<CmsContextValue | null>(null);
 
 export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const cached = readCmsCache();
-  const initialData = cached || getDefaultCmsData();
-  const hasRemoteCms = Boolean(getStrapiBaseUrl());
+  const [properties, setProperties] = useState<ClassicProperty[]>(INITIAL_PROPERTIES);
+  const [articles, setArticles] = useState<ClassicArticle[]>(INITIAL_ARTICLES);
+  const [news, setNews] = useState<ClassicNews[]>(INITIAL_NEWS);
+  const [services, setServices] = useState<ClassicService[]>(INITIAL_SERVICES);
+  const [reviews, setReviews] = useState<ClassicReview[]>(INITIAL_REVIEWS);
+  const [contacts, setContacts] = useState<AgencyContacts>(INITIAL_CONTACTS);
 
-  const [data, setData] = useState<CmsPayload>(initialData);
-  const [isLoading, setIsLoading] = useState<boolean>(hasRemoteCms && !cached);
-  const [isCmsConnected, setIsCmsConnected] = useState<boolean>(Boolean(cached));
-
-  const refreshCms = useCallback(async () => {
-    if (!getStrapiBaseUrl()) {
-      setIsLoading(false);
-      return;
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.properties)) setProperties(parsed.properties);
+      if (Array.isArray(parsed.articles)) setArticles(parsed.articles);
+      if (Array.isArray(parsed.news)) setNews(parsed.news);
+      if (Array.isArray(parsed.services)) setServices(parsed.services);
+      if (Array.isArray(parsed.reviews)) setReviews(parsed.reviews);
+      if (parsed.contacts) setContacts({ ...INITIAL_CONTACTS, ...parsed.contacts });
+    } catch {
+      // ignore corrupted storage
     }
-    const fresh = await fetchCmsFromStrapi();
-    if (fresh) {
-      setData(fresh);
-      setIsCmsConnected(true);
-    }
-    setIsLoading(false);
   }, []);
 
-  useEffect(() => {
-    if (data.brandInfo?.fullName) {
-      document.title = data.brandInfo.fullName;
+  const persist = (next: {
+    properties?: ClassicProperty[];
+    articles?: ClassicArticle[];
+    news?: ClassicNews[];
+    services?: ClassicService[];
+    reviews?: ClassicReview[];
+    contacts?: AgencyContacts;
+  }) => {
+    const payload = {
+      properties: next.properties ?? properties,
+      articles: next.articles ?? articles,
+      news: next.news ?? news,
+      services: next.services ?? services,
+      reviews: next.reviews ?? reviews,
+      contacts: next.contacts ?? contacts,
+    };
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore quota error
     }
-  }, [data.brandInfo?.fullName]);
+  };
 
-  useEffect(() => {
-    refreshCms();
+  const saveProperties = (items: ClassicProperty[]) => {
+    setProperties(items);
+    persist({ properties: items });
+  };
 
-    const interval = setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        refreshCms();
-      }
-    }, 3000);
+  const saveArticles = (items: ClassicArticle[]) => {
+    setArticles(items);
+    persist({ articles: items });
+  };
 
-    const onFocus = () => refreshCms();
-    const onVisibility = () => {
-      if (document.visibilityState === 'visible') refreshCms();
-    };
-    window.addEventListener('focus', onFocus);
-    document.addEventListener('visibilitychange', onVisibility);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', onFocus);
-      document.removeEventListener('visibilitychange', onVisibility);
-    };
-  }, [refreshCms]);
+  const saveNews = (items: ClassicNews[]) => {
+    setNews(items);
+    persist({ news: items });
+  };
+
+  const saveServices = (items: ClassicService[]) => {
+    setServices(items);
+    persist({ services: items });
+  };
+
+  const saveReviews = (items: ClassicReview[]) => {
+    setReviews(items);
+    persist({ reviews: items });
+  };
+
+  const saveContacts = (next: AgencyContacts) => {
+    setContacts(next);
+    persist({ contacts: next });
+  };
+
+  const incrementPropertyView = (id: string) => {
+    setProperties((prev) => {
+      const updated = prev.map((p) => (p.id === id ? { ...p, views: p.views + 1 } : p));
+      persist({ properties: updated });
+      return updated;
+    });
+  };
+
+  const incrementPropertyCall = (id: string) => {
+    setProperties((prev) => {
+      const updated = prev.map((p) => (p.id === id ? { ...p, calls: p.calls + 1 } : p));
+      persist({ properties: updated });
+      return updated;
+    });
+  };
+
+  const resetAllDemo = () => {
+    setProperties(INITIAL_PROPERTIES);
+    setArticles(INITIAL_ARTICLES);
+    setNews(INITIAL_NEWS);
+    setServices(INITIAL_SERVICES);
+    setReviews(INITIAL_REVIEWS);
+    setContacts(INITIAL_CONTACTS);
+    localStorage.removeItem(STORAGE_KEY);
+  };
 
   return (
     <CmsContext.Provider
       value={{
-        ...data,
-        isLoading,
-        isCmsConnected,
-        refreshCms,
+        properties,
+        articles,
+        news,
+        services,
+        reviews,
+        contacts,
+        saveProperties,
+        saveArticles,
+        saveNews,
+        saveServices,
+        saveReviews,
+        saveContacts,
+        incrementPropertyView,
+        incrementPropertyCall,
+        resetAllDemo,
       }}
     >
       {children}
@@ -79,16 +164,8 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   );
 };
 
-export function useCms(): CmsContextValue {
+export const useCms = () => {
   const ctx = useContext(CmsContext);
-  if (!ctx) {
-    const defaults = getDefaultCmsData();
-    return {
-      ...defaults,
-      isLoading: false,
-      isCmsConnected: false,
-      refreshCms: async () => {},
-    };
-  }
+  if (!ctx) throw new Error('useCms must be used within CmsProvider');
   return ctx;
-}
+};

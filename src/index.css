@@ -2,50 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    font-family: 'Manrope', system-ui, sans-serif;
-    scroll-behavior: smooth;
-    background-color: #FBF8FF;
-    color: #211638;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    overflow-x: clip;
-    min-height: 100vh;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  button,
-  a,
-  select,
-  input,
-  textarea {
-    touch-action: manipulation;
-  }
+body {
+  background-color: #f3eaf5;
+  color: #2b172b;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  margin: 0;
 }
 
-.hero-gradient {
-  background: radial-gradient(circle at 12% 18%, rgba(233, 213, 255, 0.85) 0%, transparent 45%),
-              radial-gradient(circle at 88% 12%, rgba(252, 231, 243, 0.9) 0%, transparent 48%),
-              linear-gradient(135deg, #F3E8FF 0%, #FBF8FF 52%, #FCE7F3 100%);
+.font-script {
+  font-family: 'Caveat', cursive;
 }
 
-.story-ring {
-  background: linear-gradient(135deg, #7C3AED 0%, #EC4899 55%, #A855F7 100%);
+.yuaan-card {
+  background-color: #f9f3fa;
+  border: 1px solid #8e5b99;
+  border-radius: 18px;
 }
 
-/* Скрытие полосы прокрутки для горизонтальных мобильных лент */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.btn-peach {
+  background: linear-gradient(90deg, #f486d8 0%, #ffb76b 100%);
+  color: #ffffff;
+  font-weight: 700;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.btn-peach:hover {
+  opacity: 0.92;
+}
+.btn-peach:active {
+  transform: scale(0.98);
 }
 
-/* Безопасный отступ снизу для iPhone с вырезом Home Bar */
-.pb-safe {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+.btn-telegram {
+  background: linear-gradient(90deg, #9fa8f2 0%, #89b5f8 100%);
+  color: #ffffff;
+  font-weight: 700;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.btn-telegram:hover {
+  opacity: 0.92;
+}
+
+.btn-plum {
+  background: linear-gradient(90deg, #8e3e8d 0%, #632b62 100%);
+  color: #ffffff;
+  font-weight: 700;
+  transition: opacity 0.15s ease;
+}
+.btn-plum:hover {
+  opacity: 0.92;
 }
