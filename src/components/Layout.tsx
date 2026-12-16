@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Send, Menu, X, Phone, Settings } from 'lucide-react';
+import { Send, Menu, X, Phone } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -74,13 +74,12 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 { to: '/reviews', label: 'Отзывы' },
                 { to: '/about', label: 'О компании' },
                 { to: '/contacts', label: 'Контакты' },
-                { to: '/admin', label: 'Админка сайта' },
               ].map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
                   onClick={() => setMobileOpen(false)}
-                  className="px-4 py-3.5 rounded-2xl bg-white border border-[#8E5B99]/50 text-sm font-bold text-[#3D1D3D] flex items-center justify-between"
+                  className="px-5 py-3.5 rounded-full bg-white border border-[#8E5B99]/50 text-sm font-bold text-[#3D1D3D] flex items-center justify-between"
                 >
                   <span>{item.label}</span>
                   <span className="text-[#8E5B99]">→</span>
@@ -89,7 +88,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </nav>
 
             <div className="mt-auto pt-4 border-t border-[#8E5B99]/40 space-y-3 pb-6">
-              <div className="p-3.5 rounded-2xl bg-white border border-[#8E5B99]/50 text-xs space-y-1">
+              <div className="p-4 rounded-3xl bg-white border border-[#8E5B99]/50 text-xs space-y-1">
                 <a href={contacts.phone1Href} className="block font-extrabold text-sm text-[#2B172B]">
                   {contacts.phone1}
                 </a>
@@ -117,7 +116,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   return (
     <div className="min-h-screen flex flex-col bg-[#F3EAF5] text-[#2B172B]">
       <div className="max-w-[1140px] w-full mx-auto px-3 sm:px-6 pt-3 relative z-30">
-        <header className="yuaan-card bg-[#FAF4FB] px-4 sm:px-6 py-3 shadow-xs">
+        <header className="yuaan-card bg-[#FAF4FB] px-5 sm:px-7 py-3.5 shadow-xs">
           <div className="flex items-center justify-between gap-3">
             <div className="hidden md:flex items-center gap-6 text-xs">
               <div className="space-y-0.5 font-extrabold text-[#2B172B]">
@@ -153,7 +152,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 href={contacts.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#8E5B99] bg-white/80 hover:bg-white text-xs font-semibold text-[#3D1D3D] transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#8E5B99] bg-white/85 hover:bg-white text-xs font-semibold text-[#3D1D3D] transition-colors"
               >
                 <Send className="w-3.5 h-3.5 text-[#2AABEE]" />
                 <span>написать в телеграм</span>
@@ -251,7 +250,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Одноклассники"
-                className="w-6 h-6 rounded-md border border-[#F7931E] text-[#F7931E] font-bold text-[10px] flex items-center justify-center hover:bg-[#F7931E] hover:text-white transition-colors"
+                className="w-7 h-7 rounded-full border border-[#F7931E] text-[#F7931E] font-bold text-[10px] flex items-center justify-center hover:bg-[#F7931E] hover:text-white transition-colors"
               >
                 ОК
               </a>
@@ -260,7 +259,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 target="_blank"
                 rel="noreferrer"
                 aria-label="ВКонтакте"
-                className="w-6 h-6 rounded-md border border-[#2787F5] text-[#2787F5] font-bold text-[10px] flex items-center justify-center hover:bg-[#2787F5] hover:text-white transition-colors"
+                className="w-7 h-7 rounded-full border border-[#2787F5] text-[#2787F5] font-bold text-[10px] flex items-center justify-center hover:bg-[#2787F5] hover:text-white transition-colors"
               >
                 ВК
               </a>
@@ -269,18 +268,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Telegram"
-                className="w-6 h-6 rounded-md border border-[#2AABEE] text-[#2AABEE] flex items-center justify-center hover:bg-[#2AABEE] hover:text-white transition-colors"
+                className="w-7 h-7 rounded-full border border-[#2AABEE] text-[#2AABEE] flex items-center justify-center hover:bg-[#2AABEE] hover:text-white transition-colors"
               >
                 <Send className="w-3 h-3" />
               </a>
-              <Link
-                to="/admin"
-                title="Управление сайтом"
-                className="ml-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EBD9EE] hover:bg-[#DFC3E4] text-[#4E224E] text-[11px] font-bold"
-              >
-                <Settings className="w-3 h-3" />
-                <span>Админка</span>
-              </Link>
             </div>
           </div>
 
@@ -350,7 +341,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                     <Link
                       to={`/articles?id=${art.id}`}
                       onClick={() => setMegaDeal(null)}
-                      className="btn-peach py-2 rounded-xl text-center text-xs"
+                      className="btn-peach py-2 rounded-full text-center text-xs"
                     >
                       Подробнее
                     </Link>
@@ -366,7 +357,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       <main className="flex-1">{children}</main>
 
-      <footer className="mt-14 bg-[#632F63] text-white rounded-t-[32px]">
+      <footer className="mt-14 bg-[#632F63] text-white rounded-t-[40px]">
         <div className="max-w-[1140px] mx-auto px-5 sm:px-8 pt-10 pb-8">
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 text-xs">
             <div className="space-y-2">
@@ -428,11 +419,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               <Link to="/about" className="block hover:text-white/80">
                 О компании
               </Link>
-              <Link
-                to="/admin"
-                className="inline-block mt-2 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold"
-              >
-                Админка
+              <Link to="/contacts" className="block hover:text-white/80">
+                Контакты
               </Link>
             </div>
           </div>
@@ -443,7 +431,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 href={contacts.okUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/60 flex items-center justify-center text-xs font-bold hover:bg-white/15"
+                className="w-8 h-8 rounded-full border border-white/60 flex items-center justify-center text-xs font-bold hover:bg-white/15"
               >
                 ОК
               </a>
@@ -451,7 +439,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 href={contacts.vkUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/60 flex items-center justify-center text-xs font-bold hover:bg-white/15"
+                className="w-8 h-8 rounded-full border border-white/60 flex items-center justify-center text-xs font-bold hover:bg-white/15"
               >
                 ВК
               </a>
@@ -459,7 +447,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 href={contacts.telegramUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg border border-white/60 flex items-center justify-center hover:bg-white/15"
+                className="w-8 h-8 rounded-full border border-white/60 flex items-center justify-center hover:bg-white/15"
               >
                 <Send className="w-3.5 h-3.5" />
               </a>

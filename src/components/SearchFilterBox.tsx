@@ -89,7 +89,7 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="yuaan-card bg-[#F8F1FA]/95 backdrop-blur-xs p-4 sm:p-6 shadow-sm space-y-4"
+      className="yuaan-card bg-[#F8F1FA]/95 backdrop-blur-xs p-5 sm:p-7 shadow-sm space-y-4"
     >
       <div className="flex flex-wrap items-center gap-3 sm:gap-5">
         <span className="text-lg sm:text-xl font-extrabold text-[#4E224E]">
@@ -138,10 +138,10 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => update({ category: active ? '' : cat })}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold border transition-colors ${
+                className={`px-4 py-1.5 rounded-full text-xs font-bold border transition-colors ${
                   active
                     ? 'bg-white border-[#6D316C] text-[#4E224E] shadow-2xs'
-                    : 'bg-white/50 border-[#8E5B99]/50 text-[#5C3A5C] hover:bg-white'
+                    : 'bg-white/60 border-[#8E5B99]/50 text-[#5C3A5C] hover:bg-white'
                 }`}
               >
                 {cat}
@@ -157,14 +157,14 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
             placeholder="От"
             value={state.minPrice}
             onChange={(e) => update({ minPrice: e.target.value })}
-            className="w-24 sm:w-28 px-3 py-1.5 rounded-xl border border-[#8E5B99]/60 bg-white text-xs font-medium focus:outline-none focus:border-[#6D316C]"
+            className="w-24 sm:w-28 px-3.5 py-1.5 rounded-full border border-[#8E5B99]/60 bg-white text-xs font-medium focus:outline-none focus:border-[#6D316C]"
           />
           <input
             type="number"
             placeholder="До"
             value={state.maxPrice}
             onChange={(e) => update({ maxPrice: e.target.value })}
-            className="w-24 sm:w-28 px-3 py-1.5 rounded-xl border border-[#8E5B99]/60 bg-white text-xs font-medium focus:outline-none focus:border-[#6D316C]"
+            className="w-24 sm:w-28 px-3.5 py-1.5 rounded-full border border-[#8E5B99]/60 bg-white text-xs font-medium focus:outline-none focus:border-[#6D316C]"
           />
         </div>
       </div>
@@ -179,10 +179,10 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
                 key={r}
                 type="button"
                 onClick={() => update({ rooms: active ? null : r })}
-                className={`w-7 h-7 rounded-lg font-bold border transition-colors ${
+                className={`w-7 h-7 rounded-full font-bold border transition-colors ${
                   active
                     ? 'bg-[#743473] border-[#743473] text-white'
-                    : 'bg-white/70 border-[#8E5B99]/50 text-[#4E224E] hover:bg-white'
+                    : 'bg-white/75 border-[#8E5B99]/50 text-[#4E224E] hover:bg-white'
                 }`}
               >
                 {r === 4 ? '3+' : r}
@@ -200,10 +200,10 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
                 key={fl}
                 type="button"
                 onClick={() => update({ floor: active ? null : fl })}
-                className={`w-7 h-7 rounded-lg font-bold border transition-colors ${
+                className={`w-7 h-7 rounded-full font-bold border transition-colors ${
                   active
                     ? 'bg-[#743473] border-[#743473] text-white'
-                    : 'bg-white/70 border-[#8E5B99]/50 text-[#4E224E] hover:bg-white'
+                    : 'bg-white/75 border-[#8E5B99]/50 text-[#4E224E] hover:bg-white'
                 }`}
               >
                 {fl === 5 ? '5+' : fl}
@@ -219,14 +219,14 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
             placeholder="От"
             value={state.minArea}
             onChange={(e) => update({ minArea: e.target.value })}
-            className="w-20 px-2.5 py-1.5 rounded-xl border border-[#8E5B99]/60 bg-white text-xs"
+            className="w-20 px-3 py-1.5 rounded-full border border-[#8E5B99]/60 bg-white text-xs"
           />
           <input
             type="number"
             placeholder="До"
             value={state.maxArea}
             onChange={(e) => update({ maxArea: e.target.value })}
-            className="w-20 px-2.5 py-1.5 rounded-xl border border-[#8E5B99]/60 bg-white text-xs"
+            className="w-20 px-3 py-1.5 rounded-full border border-[#8E5B99]/60 bg-white text-xs"
           />
         </div>
       </div>
@@ -234,7 +234,7 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
       <div className="flex flex-wrap items-center gap-3 pt-1">
         <button
           type="submit"
-          className={`px-8 py-2.5 rounded-xl text-xs sm:text-sm ${
+          className={`px-9 py-2.5 rounded-full text-xs sm:text-sm ${
             variant === 'catalog' ? 'btn-peach' : 'btn-plum'
           }`}
         >
@@ -244,7 +244,7 @@ export const SearchFilterBox: React.FC<SearchFilterBoxProps> = ({
         <button
           type="button"
           onClick={handleClear}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#8E5B99]/60 bg-white/70 hover:bg-white text-xs font-semibold text-[#5C3A5C]"
+          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-[#8E5B99]/60 bg-white/75 hover:bg-white text-xs font-semibold text-[#5C3A5C]"
         >
           <Trash2 className="w-3.5 h-3.5" />
           <span>Очистить форму</span>

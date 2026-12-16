@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Home, Send } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
+import { FamilyStoryHeart } from '../components/FamilyStoryHeart';
 import { SearchFilterBox } from '../components/SearchFilterBox';
 import { MortgageCalculatorModal } from '../components/MortgageCalculatorModal';
 
@@ -16,7 +17,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <div>
-      <section className="relative overflow-hidden pt-4 pb-8">
+      <section className="relative overflow-hidden pt-2 pb-8">
         <svg
           viewBox="0 0 1440 340"
           preserveAspectRatio="none"
@@ -29,7 +30,7 @@ export const HomePage: React.FC = () => {
             </linearGradient>
           </defs>
           <rect width="1440" height="340" fill="url(#townGrad)" />
-          <g fill="none" stroke="#8E5B99" strokeWidth="1.5">
+          <g fill="none" stroke="#8E5B99" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="M40 300 V150 L110 95 L180 150 V300" />
             <path d="M210 300 V120 L290 70 L370 120 V300" />
             <path d="M400 300 V165 L470 115 L540 165 V300" />
@@ -40,53 +41,9 @@ export const HomePage: React.FC = () => {
         </svg>
 
         <div className="max-w-[1140px] mx-auto px-3 sm:px-6 relative z-10">
-          <div className="flex flex-col items-center justify-center py-4 sm:py-6">
-            <div className="relative flex items-center justify-center w-full max-w-3xl">
-              <div className="relative w-60 h-56 sm:w-72 sm:h-64 flex items-center justify-center">
-                <svg viewBox="0 0 240 220" className="w-full h-full drop-shadow-md">
-                  <defs>
-                    <clipPath id="heartPhotoClip">
-                      <path d="M120 192 C120 192 34 134 34 74 C34 45 56 26 82 26 C99 26 113 35 120 48 C127 35 141 26 158 26 C184 26 206 45 206 74 C206 134 120 192 120 192 Z" />
-                    </clipPath>
-                  </defs>
-                  <path
-                    d="M120 212 C120 212 14 142 14 72 C14 34 43 8 78 8 C98 8 112 18 120 32 C128 18 142 8 162 8 C197 8 226 34 226 72 C226 142 120 212 120 212 Z"
-                    fill="#683167"
-                  />
-                  <image
-                    href="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80"
-                    x="20"
-                    y="16"
-                    width="200"
-                    height="185"
-                    preserveAspectRatio="xMidYMid slice"
-                    clipPath="url(#heartPhotoClip)"
-                  />
-                </svg>
+          <FamilyStoryHeart />
 
-                <span className="absolute top-3 right-6 sm:right-8 rotate-12 font-script text-sm sm:text-base text-white/95 pointer-events-none">
-                  Первый шаг в новую жизнь
-                </span>
-              </div>
-
-              <div className="absolute inset-x-0 flex items-center justify-between sm:justify-center sm:gap-24 px-2 pointer-events-none select-none">
-                <span
-                  style={{ textShadow: '0 2px 10px rgba(99, 47, 99, 0.7)' }}
-                  className="font-script text-3xl sm:text-5xl font-bold text-white tracking-wider uppercase"
-                >
-                  СЕМЕЙНЫЙ
-                </span>
-                <span
-                  style={{ textShadow: '0 2px 10px rgba(99, 47, 99, 0.7)' }}
-                  className="font-script text-3xl sm:text-5xl font-bold text-white tracking-wider uppercase"
-                >
-                  РИЭЛТОР
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <div className="-mt-3 sm:-mt-5">
+          <div className="mt-1">
             <SearchFilterBox variant="home" />
           </div>
         </div>
@@ -101,12 +58,12 @@ export const HomePage: React.FC = () => {
           {newListings.map((item) => (
             <article
               key={item.id}
-              className="yuaan-card p-3 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow"
+              className="yuaan-card p-3.5 flex flex-col justify-between gap-3 hover:shadow-md transition-shadow"
             >
               <div>
                 <Link
                   to={`/property/${item.id}`}
-                  className="block aspect-[4/3] rounded-xl overflow-hidden bg-[#E7D4EA] mb-3"
+                  className="block aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7D4EA] mb-3"
                 >
                   {item.images[0] ? (
                     <img
@@ -148,7 +105,7 @@ export const HomePage: React.FC = () => {
 
                 <Link
                   to={`/property/${item.id}`}
-                  className="block w-full py-2 rounded-xl btn-peach text-center text-xs"
+                  className="block w-full py-2.5 rounded-full btn-peach text-center text-xs"
                 >
                   Подробнее
                 </Link>
@@ -170,8 +127,8 @@ export const HomePage: React.FC = () => {
       <section className="max-w-[1140px] mx-auto px-3 sm:px-6 pt-10">
         <div className="yuaan-card p-5 sm:px-8 sm:py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl border-2 border-[#21A038] text-[#21A038] flex items-center justify-center shrink-0">
-              <Home className="w-7 h-7" />
+            <div className="w-12 h-12 rounded-full border-2 border-[#21A038] text-[#21A038] flex items-center justify-center shrink-0">
+              <Home className="w-6 h-6" />
             </div>
             <p className="text-xs sm:text-sm font-bold text-[#2B172B] max-w-md leading-snug">
               Компания является партнером ПАО Сбербанк России.
@@ -183,7 +140,7 @@ export const HomePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setCalcOpen(true)}
-            className="w-full sm:w-auto px-7 py-3 rounded-xl btn-peach text-xs sm:text-sm shrink-0"
+            className="w-full sm:w-auto px-7 py-3 rounded-full btn-peach text-xs sm:text-sm shrink-0"
           >
             Ипотечный калькулятор
           </button>
@@ -199,7 +156,7 @@ export const HomePage: React.FC = () => {
           {mainArticle && (
             <div className="lg:col-span-6 yuaan-card p-4 flex flex-col justify-between gap-4">
               <div>
-                <div className="aspect-[16/10] rounded-xl overflow-hidden bg-[#E7D4EA] mb-3">
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden bg-[#E7D4EA] mb-3">
                   <img
                     src={mainArticle.image}
                     alt={mainArticle.title}
@@ -215,7 +172,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to={`/articles?id=${mainArticle.id}`}
-                className="inline-block w-full sm:w-44 py-2 rounded-xl btn-peach text-center text-xs"
+                className="inline-block w-full sm:w-44 py-2.5 rounded-full btn-peach text-center text-xs"
               >
                 Подробнее
               </Link>
@@ -238,7 +195,7 @@ export const HomePage: React.FC = () => {
                 </div>
                 <Link
                   to={`/articles?id=${art.id}`}
-                  className="block w-full py-2 rounded-xl btn-peach text-center text-xs"
+                  className="block w-full py-2 rounded-full btn-peach text-center text-xs"
                 >
                   Подробнее
                 </Link>
@@ -266,7 +223,7 @@ export const HomePage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4">
-              <div className="w-24 h-28 rounded-2xl bg-gradient-to-br from-[#2AABEE] to-[#6D316C] text-white flex flex-col items-center justify-center p-2 shadow-sm shrink-0">
+              <div className="w-24 h-28 rounded-3xl bg-gradient-to-br from-[#2AABEE] to-[#6D316C] text-white flex flex-col items-center justify-center p-2 shadow-sm shrink-0">
                 <Send className="w-7 h-7 mb-1" />
                 <span className="text-[10px] font-extrabold text-center leading-tight">
                   Канал {contacts.brandShort}
@@ -297,7 +254,7 @@ export const HomePage: React.FC = () => {
               target="_blank"
               rel="noreferrer"
               title="Открыть Telegram-канал"
-              className="p-2 bg-white rounded-xl border border-[#8E5B99]/50 shrink-0"
+              className="p-2.5 bg-white rounded-2xl border border-[#8E5B99]/50 shrink-0"
             >
               <svg width="76" height="76" viewBox="0 0 21 21" fill="#2B172B">
                 <path d="M0 0h7v7H0V0zm1 1v5h5V1H1zm1 1h3v3H2V2zm12-2h7v7h-7V0zm1 1v5h5V1h-5zm1 1h3v3h-3V2zM0 14h7v7H0v-7zm1 1v5h5v-5H1zm1 1h3v3H2v-3zm7-16h2v3H9V0zm3 2h1v3h-1V2zM9 5h3v2H9V5zm0 4h2v2H9V9zm4 0h3v2h-3V9zm4 0h4v2h-4V9zm-8 4h4v2H9v-2zm6 0h2v4h-2v-4zm3 2h3v2h-3v-2zm-9 3h3v3H9v-3zm5 1h3v2h-3v-2zm4 0h3v2h-3v-2z" />
@@ -329,7 +286,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to={`/news?id=${item.id}`}
-                className="block w-full py-2 rounded-xl btn-peach text-center text-xs"
+                className="block w-full py-2 rounded-full btn-peach text-center text-xs"
               >
                 Подробнее
               </Link>
