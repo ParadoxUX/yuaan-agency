@@ -18,3 +18,7 @@ https://images.unsplash.com/photo-1491013516836-7db643ee125a?auto=format&fit=cro
 marks.webp — Rartat, «Улица в Марксе с видом на лютеранский храм», 2015. Уменьшение, WebP, кадрирование и затемнение в браузере. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
 https://commons.wikimedia.org/wiki/File:Улица_в_Марксе_с_видом_на_лютеранский_храм.jpg
 family-0.webp — family-8.webp — иллюстрации семейной истории, созданы с помощью ИИ.
+fast/family-9.webp — fast/family-12.webp — иллюстрации знакомства и прогулки, созданы с помощью ИИ.
+fast/family-13.webp — Rartat, «Вид Волги с пристани в Марксе», уменьшение, WebP и кадрирование в браузере. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Вид_Волги_с_пристани_в_Марксе.jpg
+fast/family-14.webp — уменьшенная версия фото улицы Маркса (Rartat, CC BY-SA 4.0) из описания marks.webp.
